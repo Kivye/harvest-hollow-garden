@@ -55,7 +55,10 @@ export const PLOT_COUNT = PLOT_COLS * PLOT_ROWS;
 export const STAGE_COUNT = 5;
 
 export const START_COINS = 30;
-export const START_SEEDS = { lettuce: 3, tomato: 2, carrot: 2 };
+// v2: every starting seed is a Spring crop — a new player's first plantings
+// grow at full speed and the first harvest lands on day 3 (v1 handed out two
+// off-season seeds that crawled at +2 days).
+export const START_SEEDS = { lettuce: 3, pea: 2, strawberry: 1 };
 export const WATER_FULL = 100;
 export const WATER_GROW_MIN = 30; // a plot needs at least this much water to grow overnight
 export const WATER_PER_CLICK = 60;

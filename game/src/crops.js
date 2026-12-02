@@ -93,7 +93,15 @@ export function harvest(state, plotIndex, day, rand) {
   state.coins += paid;
   state.score += paid;
   state.earned += paid;
+  state.dayEarned += paid;
   state.harvests += 1;
+  // v2: market-order progress. Delivering the ordered crop fills the order;
+  // main.js pays the bonus and rolls the next one.
+  let orderCompleted = false;
+  if (state.order && state.order.cropId === crop.id && day <= state.order.deadline) {
+    state.order.done = Math.min(state.order.count, state.order.done + crop.yield);
+    orderCompleted = state.order.done >= state.order.count;
+  }
   state.harvested[crop.id] = (state.harvested[crop.id] ?? 0) + crop.yield;
   if (wasGolden) state.stats.golden += 1;
   const goldenText = wasGolden ? ' GOLDEN! ' : '';
@@ -105,7 +113,7 @@ export function harvest(state, plotIndex, day, rand) {
   plot.pest = false;
   plot.golden = false;
   plot.water = Math.max(20, plot.water - 20);
-  return { coins: paid, text, golden: wasGolden };
+  return { coins: paid, text, golden: wasGolden, orderCompleted };
 }
 
 // One night passes for a single plot. Water and soil carry between days:

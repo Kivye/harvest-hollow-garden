@@ -30,6 +30,10 @@ export function newGame() {
     day: 1,          // 1..28
     seasonIndex: 0,  // 0 spring, 1 summer, 2 autumn, 3 winter
     weatherId: 'sunny',
+    forecastId: null, // v2: tomorrow's weather, rolled a day ahead and shown
+    order: null,      // v2: the active market order (orders.js), or null
+    fx: [],           // v2: transient canvas effects (floating text, bursts)
+    dayEarned: 0,     // v2: coins earned since the last day change
     coins: START_COINS,
     score: 0,        // lifetime coins earned (the score the judge sees)
     earned: 0,       // same as score; kept for the game-over breakdown

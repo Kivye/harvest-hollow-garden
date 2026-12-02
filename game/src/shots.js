@@ -36,6 +36,8 @@ export function shotCover() {
   state.bestCombo = 4;
   state.tool = 'water';
   state.selectedSeed = 'tomato';
+  state.forecastId = 'sunny';
+  state.order = { cropId: 'tomato', count: 4, done: 2, deadline: 14, bonus: 48, issuedDay: 10 };
   setPlot(state, 0, 'lettuce', 4, 85);
   setPlot(state, 1, 'tomato', 4, 90, { golden: true });
   setPlot(state, 2, 'corn', 3, 100, { fertilized: true });
@@ -68,6 +70,8 @@ export function shotShop() {
   state.score = 96;
   state.earned = 96;
   state.harvests = 4;
+  state.forecastId = 'rain';
+  state.order = { cropId: 'sunflower', count: 3, done: 1, deadline: 13, bonus: 25, issuedDay: 8 };
   setPlot(state, 0, 'lettuce', 2, 80);
   setPlot(state, 1, 'tomato', 1, 90);
   setPlot(state, 4, 'sunflower', 3, 70);
@@ -93,6 +97,8 @@ export function shotHarvest() {
   state.bestCombo = 5;
   state.tool = 'harvest';
   state.selectedSeed = 'pumpkin';
+  state.forecastId = 'cloudy';
+  state.order = { cropId: 'pumpkin', count: 4, done: 3, deadline: 21, bonus: 82, issuedDay: 17 };
   setPlot(state, 0, 'pumpkin', 6, 100, { golden: true });
   setPlot(state, 1, 'carrot', 3, 100);
   setPlot(state, 2, 'cabbage', 4, 100);
@@ -123,6 +129,8 @@ export function shotEnd() {
   state.earned = 1240;
   state.harvests = 46;
   state.bestCombo = 5;
+  state.forecastId = null;
+  state.order = null;
   state.stats = { planted: 52, watered: 88, wilted: 2, pestsCleared: 6, golden: 3 };
   // A few mature crops stay visible at the panel's edges.
   setPlot(state, 0, 'kale', 3, 80);
